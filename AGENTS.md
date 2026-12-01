@@ -190,6 +190,11 @@ Ne pas ajouter de formulaire de contact : le site renvoie vers le téléphone et
 >
 > Si une opération d'écriture semble nécessaire, **proposer la commande à l'utilisateur et attendre
 > son accord explicite** ; ne jamais la lancer soi-même.
+>
+> **Exception : fichiers créés et non suivis (`??` dans `git status`).** Après création d'un tel fichier,
+> l'agent **demande à l'utilisateur** s'il faut l'ajouter au dépôt. Seulement avec son accord explicite,
+> il exécute `git add <chemin_du_fichier>` (chemin explicite, jamais `git add .` ni `git add -A`).
+> Le commit reste réservé à l'utilisateur.
 
 - Branche de travail : `main` (publication directe). Éviter les commits fourre-tout.
 - Style de message observé, à conserver : minuscule, court, préfixé par la page ou le thème.
@@ -199,7 +204,7 @@ Ne pas ajouter de formulaire de contact : le site renvoie vers le téléphone et
 
 ## 14. Règles pour les agents
 
-1. **Ne jamais exécuter d'opération Git en écriture** (commit, push, pull, merge, rebase, reset, branch, tag, rm, clean…) : seul l'utilisateur y est autorisé. En lecture seule uniquement (`status`, `diff`, `log`, `show`).
+1. **Ne jamais exécuter d'opération Git en écriture** (commit, push, pull, merge, rebase, reset, branch, tag, rm, clean…) : seul l'utilisateur y est autorisé. En lecture seule uniquement (`status`, `diff`, `log`, `show`). Seule exception : `git add <fichier>` pour un fichier créé et non suivi, après avoir demandé et obtenu l'accord explicite de l'utilisateur (voir § 13).
 2. **Lire d'abord** la page concernée et `assets/style.css` avant d'éditer ; s'aligner sur l'existant.
 3. **Ne pas introduire** de framework, de build, de dépendance npm ou de refonte non demandée.
 4. **Modifier le minimum de lignes** ; ne pas reformater le HTML compact.
