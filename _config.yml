@@ -1,0 +1,8 @@
+# Configuration GitHub Pages (Jekyll)
+# Empêche la publication de fichiers internes sur https://vetanimalia.com
+# Remarque : ils restent visibles dans le dépôt GitHub.
+exclude:
+  - AGENTS.md
+  - README.md
+  - missing.txt
+  - TODO.md
