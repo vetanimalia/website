@@ -154,7 +154,7 @@
   .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .svc{
     background:#fff;border-radius:20px;padding:30px 26px;border:1px solid var(--line);
-    transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;
+    transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;display:flex;flex-direction:column;
   }
   .svc::after{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--acc);transition:width .35s}
   .svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
@@ -162,8 +162,8 @@
   .svc .ico{width:50px;height:50px;border-radius:13px;background:var(--cream);display:grid;place-items:center;margin-bottom:18px;color:var(--forest)}
   .svc .ico svg{width:26px;height:26px}
   .svc h3{font-size:1.2rem;color:var(--forest);margin-bottom:6px}
-  .svc p{font-size:.92rem;color:var(--muted);line-height:1.5}
-  .svc .more{font-size:.82rem;font-weight:600;color:var(--acc);margin-top:14px;display:inline-flex;align-items:center;gap:5px;letter-spacing:.02em}
+  .svc p{font-size:.92rem;color:var(--muted);line-height:1.5;margin-bottom:16px}
+  .svc-th{width:72px;height:72px;border-radius:14px;object-fit:cover;display:block;align-self:flex-end;margin-top:auto;box-shadow:0 1px 4px rgba(0,0,0,.15)}
   /* carte entièrement cliquable : le lien du titre couvre toute la carte */
   .svc h3 a::before,.tip h3 a::before{content:"";position:absolute;inset:0;z-index:1}
   .svc h3 a:focus-visible,.tip h3 a:focus-visible{outline:none}
@@ -236,13 +236,13 @@
 
   /* ---------- CONSEILS ---------- */
   .conseils-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:42px}
-  .tip{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:all .3s;position:relative}
+  .tip{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;transition:all .3s;position:relative;display:flex;flex-direction:column}
   .tip h3 a{color:inherit;text-decoration:none}
   .tip:hover{border-color:var(--acc);transform:translateY(-4px);box-shadow:var(--shadow-soft)}
   .tip .ico{width:44px;height:44px;border-radius:12px;background:var(--cream);display:grid;place-items:center;color:var(--acc);margin-bottom:16px}
   .tip .ico svg{width:24px;height:24px}
   .tip h3{font-size:1.05rem;color:var(--forest);margin-bottom:6px}
-  .tip p{font-size:.86rem;color:var(--muted)}
+  .tip p{font-size:.86rem;color:var(--muted);margin-bottom:16px}
   @media(max-width:880px){.conseils-grid{grid-template-columns:1fr 1fr}}
 
   /* ---------- FOOTER ---------- */
@@ -463,6 +463,7 @@
 .pg-accueil .m-svc .m-c:hover{box-shadow:0 0 0 2px #1a9a8a}
 .pg-accueil .m-kpi a{text-decoration:none}
 .pg-accueil .m-diapo{position:relative;overflow:hidden}
+.pg-home{display:block;background:#e8edf3}
 :is(.pg-accueil,.pg-art-hygiene,.pg-art-laser,.pg-ateliers,.pg-chirurgie,.pg-clinique,.pg-coachings,.pg-conseils,.pg-contact,.pg-dentisterie,.pg-douleur,.pg-education,.pg-equipe,.pg-hospitalisation,.pg-itinerants,.pg-laboratoire,.pg-liens,.pg-medecine,.pg-medicaments,.pg-nac,.pg-nutrition){background:#e8edf3;color:#3d4756}
 :is(.pg-accueil,.pg-art-hygiene,.pg-art-laser,.pg-ateliers,.pg-chirurgie,.pg-clinique,.pg-coachings,.pg-conseils,.pg-contact,.pg-dentisterie,.pg-douleur,.pg-education,.pg-equipe,.pg-hospitalisation,.pg-itinerants,.pg-laboratoire,.pg-liens,.pg-medecine,.pg-medicaments,.pg-nac,.pg-nutrition) .m-nav{background:#fff;padding:18px 60px;display:flex;justify-content:space-between;align-items:center;font-size:16px;color:#1f4e79}
 :is(.pg-accueil,.pg-art-hygiene,.pg-art-laser,.pg-ateliers,.pg-chirurgie,.pg-clinique,.pg-coachings,.pg-conseils,.pg-contact,.pg-dentisterie,.pg-douleur,.pg-education,.pg-equipe,.pg-hospitalisation,.pg-itinerants,.pg-laboratoire,.pg-liens,.pg-medecine,.pg-medicaments,.pg-nac,.pg-nutrition) .m-nav b{font-family:'Fraunces',Georgia,serif;font-size:22.5px}
