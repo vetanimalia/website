@@ -103,8 +103,8 @@ Correspondance : fiches service, pages ASV + `services.html` → « Nos services
 - Toujours `<!DOCTYPE html>`, `<html lang="fr">`, `<meta charset="UTF-8">`, viewport.
 - `<head>` : `<title>` unique et descriptif + `<meta name="description">` (les deux existent déjà partout).
 - SEO : chaque page a un `<link rel="canonical">` (URL absolue `https://vetanimalia.com/<page>.html`, `/` pour l'accueil) et des balises Open Graph / Twitter reprenant le `<title>` et la description. Les mettre à jour si le titre ou la description changent ; ajouter la page dans `sitemap.xml` en cas de création.
-- Polices : **Georgia** (titres, charte de la clinique) + **Hanken Grotesk** (texte, Google Fonts).
-- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=5`.
+- Polices : **Fraunces** (titres) + **Hanken Grotesk** (texte), toutes deux via Google Fonts (lien identique sur les 25 pages). Décision du 10/12/2026 : retour à la police et aux tailles de l'ancien site ; Georgia ne reste que pour les documents imprimés et en police de secours.
+- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=6`.
 - Icônes : **SVG inline** (stroke 1.6–2), pas de bibliothèque d'icônes, pas d'emoji dans l'UI.
 - Structure sémantique : `section` + `div.wrap` + classes de layout ; `reveal` pour l'apparition au scroll.
 - Le HTML est volontairement compact (souvent sur une ligne). **Faire des éditions chirurgicales**, ne pas reformater un fichier entier.
@@ -118,12 +118,12 @@ Correspondance : fiches service, pages ASV + `services.html` → « Nos services
   - couleurs : `--cream #F4F1EA`, `--cream-deep #E8EEF3`, `--forest #1f4e79` (bleu de la charte), `--forest-2 #245D8A`, `--sage #5E8FB0`, `--sage-soft #AEC8DB`,
   - accent : `--acc #1a9a8a` (vert de la charte), `--acc-soft #5FC2B8`, `--acc-dark #157f72`, `--acc-glow rgba(26,154,138,.55)`,
   - texte : `--ink #1A2A36`, `--muted #566875` ; trait : `--line rgba(31,78,121,.15)`,
-  - charte de la clinique : bleu `#1f4e79`, vert `#1a9a8a`, fond d'encadré `#eef8f6`, titres Georgia.
+  - charte de la clinique : bleu `#1f4e79`, vert `#1a9a8a`, fond d'encadré `#eef8f6`, titres Fraunces sur le site (Georgia sur les documents imprimés).
   - ombres : `--shadow`, `--shadow-soft`.
 - Nommage plat et court, proche du composant : `.hero`, `.svc-grid`, `.svc`, `.page-hero`, `.svc-article`, `.conseil-card`, `.asv-card`…
 - Points de rupture utilisés : **980 px** (nav mobile), 900 px, 880 px, 760 px, 620 px, 560 px, 520 px. Tester au moins 980 px et 560 px.
 - Ajouter les nouveaux styles dans la section logique existante (ne pas empiler un bloc en fin de fichier sans raison).
-- **Après modification de `style.css`, incrémenter le cache-buster `?v=5` dans les 25 pages** (nouvelle valeur commune, ex. `?v=6`).
+- **Après modification de `style.css`, incrémenter le cache-buster `?v=6` dans les 25 pages** (nouvelle valeur commune, ex. `?v=7`).
 - **Section « PAGES ISSUES DES MAQUETTES »** (fin de `style.css`) : le contenu des pages refondues est dans `<main class="mq pg-xxx">`, avec des classes préfixées `m-` (pour ne pas entrer en conflit avec les composants historiques). Les règles `.pg-xxx …` sont propres à une page, `:is(.pg-a,.pg-b) …` sont communes à plusieurs pages ; la sous-section « tablette et mobile » (900 px, 560 px) adapte ces pages. Pour une nouvelle page du même type, réutiliser les classes `m-` existantes et ajouter son `pg-xxx` aux sélecteurs `:is(…)` utiles. Beaucoup de styles sont aussi en attributs `style` inline (repris tels quels des maquettes).
 - Les anciennes classes (`.page-hero`, `.svc-article`…) restent utilisées par `mentions-legales.html` et `politique-de-confidentialite.html`.
 - `prefers-reduced-motion` : un bloc `@media(prefers-reduced-motion:reduce)` (après `.reveal.in`) neutralise `.reveal`, `.soft-reveal` et `.hero-anim` ; les carrousels ne défilent plus automatiquement. Toute nouvelle animation doit y être ajoutée.
