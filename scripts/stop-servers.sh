@@ -54,13 +54,6 @@ if [ -d "$WT_DIR/main-compare" ]; then
   fi
 fi
 
-if [ -d "$WT_DIR/maquettes-compare" ]; then
-  if git -C "$REPO_DIR" worktree list | grep -q "maquettes-compare"; then
-    git -C "$REPO_DIR" worktree remove "$WT_DIR/maquettes-compare"
-    echo "✓ Worktree maquettes-compare supprimé"
-  fi
-fi
-
 # Nettoyer les répertoires vides
 if [ -d "$WT_DIR" ]; then
   rmdir "$WT_DIR" 2>/dev/null && echo "✓ Répertoire .worktrees supprimé" || echo "ℹ️  Répertoire .worktrees pas vide"
