@@ -26,8 +26,8 @@ Liste de travail issue de la relecture d'`AGENTS.md`. Fichier interne, exclu de 
 
 ## Assets
 
-- [ ] Optimiser `images/lucille-1.jpg` (≈ 5,7 Mo) et les fichiers > 500 Ko. Accord donné ; nécessite un outil (`sudo apt install imagemagick`). Attention : `lucille-1.jpg` (4000×3000) a une orientation EXIF à appliquer avant de supprimer les métadonnées.
-- [ ] `assets/CGF-2026.pdf` (≈ 7,7 Mo) : à compresser si possible, sans modifier le contenu légal.
+- [x] Images > 500 Ko : les anciennes (dont `lucille-1.jpg`) sont supprimées ; les images du site viennent des maquettes, déjà réduites.
+- [x] `assets/CGF-2026.pdf` : remplacé par `CGF-2027.pdf` (4,3 Mo), plus à compresser.
 
 ## Git (à faire par l'utilisateur)
 
@@ -36,15 +36,18 @@ Liste de travail issue de la relecture d'`AGENTS.md`. Fichier interne, exclu de 
 ## Refonte déc. 2026 (maquettes de l'export) — reste à faire
 
 À fournir par la clinique (Anneso) :
-- [ ] **Avant mise en ligne** : accord écrit de MP Labo (schémas dent saine / dent malade de `conseil-hygiene-bucco-dentaire-chien.html`) ; accord du Dr Lasseron et de Plasmide (`veterinaires-itinerants.html`, cartes « Vétérinaires itinérants » de l'accueil et de Services, mentions sur Chirurgie/Imagerie/Équipe). À défaut, retirer ces éléments avant publication.
+- [ ] **Avant mise en ligne** : accord écrit de MP Labo (schémas dent saine / dent malade de `conseil-hygiene-bucco-dentaire-chien.html`). À défaut, retirer les schémas avant publication.
+- [x] Accord du Dr Lasseron et de Plasmide (page `veterinaires-itinerants.html`) : obtenu (10/12/2026).
 - [ ] Photo de groupe de l'équipe (emplacement commenté dans `equipe.html`).
 - [ ] Photos manquantes (emplacements retirés des galeries) : NAC (limage dentaire, vaccination d'un lapin), coachings (massage, medical training), atelier « Les urgences », éducation (Aurélie avec un chiot, avec un chien adulte), accueil et pharmacie (`pharmacie.html`).
 - [ ] N° d'Ordre des Drs Lemoine, Bastin, Leguay et de la société ; couverture géographique de la RCP Allianz (commentaires « À COMPLÉTER » dans `mentions-legales.html`).
-- [ ] Année du DIE apiculture du Dr Lemoine ; autres tarifs d'éducation ; dates des ateliers 2027 ; logo HD.
-- [ ] Mentions légales § 8 : l'adresse `administratif@vetanimalia.fr` y est présentée comme adresse d'échanges, alors qu'elle est réservée au RGPD (décision du 7/12). Texte légal : à modifier seulement sur demande.
+- [x] Année du DIE apiculture du Dr Lemoine : 2015 (ajoutée sur Équipe et Dentisterie).
+- [ ] Autres tarifs d'éducation ; dates des ateliers 2027 ; logo HD.
+- [x] Mentions légales § 8 et politique de confidentialité : `administratif@vetanimalia.fr` présentée comme réservée aux données personnelles, pas une adresse de contact (10/12/2026).
 
 Technique :
-- [ ] **1er janvier 2027** : publier `CGF-2027.pdf` (dans `vetanimalia-export-projet/export-projet/projet/`) en `assets/CGF-2027.pdf`, remplacer `CGF-2026.pdf` par `CGF-2027.pdf` dans le footer des 25 pages et sur `contact.html`, puis supprimer l'ancien fichier (avec accord).
-- [ ] Images non utilisées dans `images/` depuis la refonte (anciennes photos, portraits 2023, `services-pharmacie.jpg` montrant une ancienne ASV, `lucille-1.jpg` 5,7 Mo…) : supprimer après accord.
-- [ ] Google Search Console : déclarer `sitemap.xml` ; tester le JSON-LD (accueil, contact) avec l'outil de test des résultats enrichis.
-- [ ] Mars 2027 : nouvelle ASV (équipe, CGF). Juillet 2027 : départ de Muriel (voir doc des étapes ; elle reste sur la frise).
+- [x] CGF 2027 mises en ligne en avance : `assets/CGF-2027.pdf`, liens du footer (25 pages) et de `contact.html` mis à jour (10/12/2026).
+- [x] `assets/CGF-2026.pdf` supprimé (10/12/2026).
+- [x] 43 images non utilisées supprimées de `images/` (10/12/2026).
+- [ ] (Plus tard) Google Search Console : déclarer `sitemap.xml` ; tester le JSON-LD (accueil, contact) avec l'outil de test des résultats enrichis.
+- [ ] (Plus tard) Mars 2027 : nouvelle ASV (équipe, CGF). Juillet 2027 : départ de Muriel (voir doc des étapes ; elle reste sur la frise).

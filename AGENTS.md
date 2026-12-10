@@ -46,7 +46,7 @@ Il n'y a **ni tests, ni lint, ni build**. La vérification est manuelle (voir §
 │   ├── style.css                  # TOUT le style du site (tokens + composants)
 │   ├── logo.png                   # Logo / favicon
 │   ├── cap-icon.png               # Badge réseau CAPdouleur
-│   └── CGF-2026.pdf               # Conditions générales (7,7 Mo) — CGF 2027 au 1er janvier 2027
+│   └── CGF-2027.pdf               # Conditions générales en vigueur (lien footer + contact)
 ├── documents/                     # PDF à télécharger (bilans pré-opératoires, questionnaires nutrition)
 ├── images/                        # Toutes les photos, à plat, noms kebab-case
 ├── CNAME                          # vetanimalia.com — NE PAS SUPPRIMER
@@ -142,7 +142,7 @@ Correspondance : fiches service, pages ASV + `services.html` → « Nos services
 | Instagram | `https://www.instagram.com/cliniqueveterinairevetanimalia/` |
 | Domaine | `vetanimalia.com` |
 
-Le lien VetStoria (libellé « Rendez-vous vaccin en ligne ») n'apparaît **que sur `contact.html` et `medecine.html`** (et dans le JSON-LD) : partout ailleurs, bouton « Appeler la clinique » (`tel:+33231809900`). Utiliser **exactement** cette URL.
+Le lien VetStoria (libellé « Rendez-vous vaccin en ligne ») n'apparaît **que sur `index.html`, `contact.html` et `medecine.html`** (et dans le JSON-LD) : partout ailleurs, bouton « Appeler la clinique » (`tel:+33231809900`). Utiliser **exactement** cette URL.
 Ne pas ajouter de formulaire de contact : le site renvoie vers le téléphone et VetStoria.
 
 ## 9. Images et assets
@@ -164,9 +164,8 @@ Ne pas ajouter de formulaire de contact : le site renvoie vers le téléphone et
 
 À corriger en priorité si la tâche s'y prête (suivi détaillé dans `TODO.md`) :
 
-1. Images lourdes non utilisées dans `images/` (anciennes photos, dont `lucille-1.jpg` ≈ 5,7 Mo) : suppression à faire valider par la clinique ; `assets/CGF-2026.pdf` ≈ 7,7 Mo.
-2. Éléments à fournir par la clinique (photos manquantes, n° d'Ordre, accords MP Labo et confrères…) : voir `TODO.md`.
-3. CSS : section historique en partie inutilisée depuis la refonte (anciens composants de page d'accueil et fiches services).
+1. Éléments à fournir par la clinique (photos manquantes, n° d'Ordre, accord MP Labo…) : voir `TODO.md`.
+2. CSS : section historique en partie inutilisée depuis la refonte (anciens composants de page d'accueil et fiches services).
 
 Corrigé (déc. 2026) : double attribut `class` sur `nav-active`, cartes non cliquables, `<h1>` d'`equipe.html`, footer incohérent, SEO, `prefers-reduced-motion`, image `analyses.png` manquante et `alt` de la page dentisterie (pages refaites).
 
