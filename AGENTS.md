@@ -7,7 +7,8 @@ Guide destiné aux agents de codage (et aux humains) qui interviennent sur ce d�
 
 - Site vitrine **statique** de la Clinique Vétérinaire VetAnimalia (Évrecy, 14210).
 - **HTML/CSS/JS natifs** : aucun framework, aucun bundler, aucun `package.json`, aucune étape de build.
-- **20 pages HTML** en français, un seul fichier CSS global, quelques scripts inline.
+- **25 pages HTML** en français (+ `geriatrie.html`, simple page de redirection), un seul fichier CSS global, quelques scripts inline.
+- Refonte de décembre 2026 : contenu repris des maquettes validées par la clinique (dossier d'export `vetanimalia-export-projet/`, **interne, à ne pas publier**). Les règles éditoriales de la clinique sont dans `vetanimalia-export-projet/export-projet/decisions-et-regles.md` : elles priment sur ce guide pour le contenu.
 - Publication sur **vetanimalia.com** (fichier `CNAME`, dépôt GitHub `vetanimalia/website`, branche `main`).
 - Le contenu est rédigé en **français** : conserver le ton, les accents et la typographie française.
 
@@ -29,75 +30,81 @@ Il n'y a **ni tests, ni lint, ni build**. La vérification est manuelle (voir §
 ```
 .
 ├── index.html                     # Accueil
-├── la-clinique.html               # Présentation de la clinique
-├── equipe.html                    # Vétérinaires + auxiliaires
-├── services.html                  # Grille des 11 services
-├── contact.html                   # Coordonnées, horaires, plan Google Maps
-├── conseils.html                  # Conseils par thème (ancres #chiot, #chaton…)
+├── la-clinique.html               # Présentation, frise « Notre histoire », 4 engagements, galerie
+├── equipe.html                    # Vétérinaires (#veterinaires) + ASV (#auxiliaires), fiches repliables
+├── veterinaires-itinerants.html   # Dr Lasseron, Plasmide
+├── services.html                  # Grille des 12 cartes services
+├── <service>.html                 # 10 fiches service + 3 pages ASV (voir § 4)
+├── conseils.html                  # Articles publiés + liens utiles
+├── conseil-hygiene-bucco-dentaire-chien.html, conseil-therapie-laser.html   # articles
 ├── liens-utiles.html              # Liens externes
+├── contact.html                   # Horaires (#horaires), urgences (#urgence), plan, infos pratiques
 ├── mentions-legales.html          # Mentions légales + médiation
 ├── politique-de-confidentialite.html
-├── <service>.html                 # 11 fiches service (voir § 4)
+├── geriatrie.html                 # Redirection vers douleur.html (ancienne URL)
 ├── assets/
 │   ├── style.css                  # TOUT le style du site (tokens + composants)
 │   ├── logo.png                   # Logo / favicon
 │   ├── cap-icon.png               # Badge réseau CAPdouleur
-│   └── CGF-2026.pdf               # Conditions générales (7,7 Mo)
+│   └── CGF-2026.pdf               # Conditions générales (7,7 Mo) — CGF 2027 au 1er janvier 2027
+├── documents/                     # PDF à télécharger (bilans pré-opératoires, questionnaires nutrition)
 ├── images/                        # Toutes les photos, à plat, noms kebab-case
 ├── CNAME                          # vetanimalia.com — NE PAS SUPPRIMER
 ├── robots.txt                     # Autorise tout + lien vers le sitemap
-├── sitemap.xml                    # Les 20 pages (à tenir à jour si ajout/suppression de page)
+├── sitemap.xml                    # Les 25 pages (à tenir à jour si ajout/suppression de page)
 ├── _config.yml                    # GitHub Pages : exclut les fichiers internes de la publication
 ├── TODO.md                        # Liste de travail interne (non publiée)
 ├── AGENTS.md                      # Ce guide (non publié)
 └── README.md                      # Présentation courte du dépôt (non publié)
 ```
 
-## 4. Pages service (11)
+## 4. Pages service
 
-`medecine.html`, `chirurgie.html`, `laboratoire.html`, `imagerie.html`,
-`nutrition.html`, `nac.html`, `pharmacie.html`, `hospitalisation.html`,
-`geriatrie.html`, `dentisterie.html`, `douleur.html`.
+Ordre partout (menu, accueil, page Services) : Médecine, Chirurgie, Dentisterie, Douleur/mobilité, Nutrition, Imagerie, NAC, Hospitalisation, Laboratoire, Médicaments, Ateliers & coachings, Vétérinaires itinérants.
 
-Structure type d'une fiche service :
+- Fiches vétérinaires/services (versions « allégées » des maquettes) : `medecine.html`, `chirurgie.html`, `dentisterie.html` (Dr Lemoine), `douleur.html` (Drs Marette et Lalande ; `geriatrie.html` y redirige), `nutrition.html` (Dr Bastin), `imagerie.html`, `nac.html` (Dr Leguay), `hospitalisation.html`, `laboratoire.html`, `pharmacie.html` (« Médicaments, alimentation & soins » : URL conservée).
+- Pages ASV : `coachings.html`, `ateliers.html`, `education-comportement-chien.html`.
+
+Structure type d'une fiche (contenu dans `<main class="mq pg-xxx">`, voir § 7) :
 
 ```html
-<section class="page-hero">…eyebrow + h1 + p.sub…</section>
-<section class="pad">
-  <div class="wrap reveal">
-    <img class="svc-hero-img" src="./images/…" alt="…">
-    <div class="svc-article">…h2/p/ul…</div>
-    <div class="svc-cta">…appel au rendez-vous…</div>
-  </div>
-</section>
-<section class="related pad">…chips vers les autres services…</section>
-<footer id="contact">…</footer>
+<nav class="m-crumb">Accueil › Services › …</nav>
+<div class="m-hero">…h1, texte, vétérinaire référente, photo…</div>
+<div class="m-ess">L'essentiel : Pour qui ? … Avec qui ? + bouton Appeler</div>
+<div class="m-grid">…cartes ouvertes…</div>
+<div class="m-plus">En savoir plus : <details class="m-acc">…</details></div>
+<div class="m-links">Voir aussi…</div>
+<div class="m-photos">galerie</div>
+<div class="m-cta">Prendre rendez-vous</div>
 ```
+
+Chaque fiche existe aussi en version « complète » dans les maquettes : toute modification de texte doit être reportée dans les maquettes (voir `decisions-et-regles.md`).
 
 ## 5. Chrome commun : attention à la duplication
 
 Chaque page contient **en dur** : la topbar, le header + menu, le footer et les scripts de fin de page.
-Il n'y a pas d'inclusion serveur. Toute modification structurelle doit donc être **répliquée sur les 20 pages**.
+Il n'y a pas d'inclusion serveur. Toute modification structurelle doit donc être **répliquée sur les 25 pages** (pas `geriatrie.html`).
 
 Éléments à garder synchronisés :
 
-- **Menu principal** : La clinique · L'équipe (dropdown) · Nos services (dropdown des 11 services) · Conseils (dropdown) · Contact.
-- **Bouton « Prendre RDV en ligne »** (lien VetStoria, voir § 8).
+- **Menu principal** : La clinique · L'équipe (dropdown : vétérinaires, auxiliaires, itinérants) · Nos services (dropdown : 10 fiches + coachings, ateliers, éducation, itinérants) · Conseils (dropdown : articles publiés, liens utiles) · Contact.
+- **Bouton d'en-tête** : le numéro de téléphone (`tel:+33231809900`), pas de lien VetStoria (voir § 8).
+- **Topbar** : adresse + horaires courts (« Lun–Ven 8h–12h15 / 13h30–19h · Sam 8h–12h (après-midi : urgences) · Dim. et fériés : urgences patients 8h–18h ») + téléphone.
 - **Footer** : navigation, informations légales, coordonnées, horaires, réseaux sociaux.
-- **Scripts de fin de page** : IntersectionObserver pour `.reveal` / `.soft-reveal` ; carrousel `[data-carousel]` uniquement sur `index.html` et `imagerie.html`.
+- **Scripts de fin de page** : IntersectionObserver pour `.reveal` / `.soft-reveal` ; carrousel `[data-carousel]` (diaporama) uniquement sur `index.html`.
 
-Le footer est identique sur les 20 pages (lien relatif `mentions-legales.html`, année en dur). Seule différence : `mentions-legales.html` est indenté sur plusieurs lignes et son lien porte `aria-current="page"`.
+Le footer est identique sur les 25 pages (lien relatif `mentions-legales.html`, année en dur). Seule différence : `mentions-legales.html` est indenté sur plusieurs lignes et son lien porte `aria-current="page"`.
 
 Classe d'état du menu : ajouter `nav-active` sur le lien de la page courante. Sur un déclencheur de dropdown, **fusionner** dans l'attribut existant (`<a class="ddtrig nav-active" …>`), jamais un second attribut `class` (ignoré par le navigateur).
-Correspondance : fiches service + `services.html` → « Nos services » ; `equipe.html` → « L'équipe » ; `conseils.html` → « Conseils » ; `la-clinique.html`, `contact.html` → leur lien. `index.html`, `liens-utiles.html`, `mentions-legales.html` et `politique-de-confidentialite.html` n'en ont pas.
+Correspondance : fiches service, pages ASV + `services.html` → « Nos services » ; `equipe.html`, `veterinaires-itinerants.html` → « L'équipe » ; `conseils.html`, articles, `liens-utiles.html` → « Conseils » ; `la-clinique.html`, `contact.html` → leur lien. `index.html`, `mentions-legales.html` et `politique-de-confidentialite.html` n'en ont pas.
 
 ## 6. Conventions HTML
 
 - Toujours `<!DOCTYPE html>`, `<html lang="fr">`, `<meta charset="UTF-8">`, viewport.
 - `<head>` : `<title>` unique et descriptif + `<meta name="description">` (les deux existent déjà partout).
 - SEO : chaque page a un `<link rel="canonical">` (URL absolue `https://vetanimalia.com/<page>.html`, `/` pour l'accueil) et des balises Open Graph / Twitter reprenant le `<title>` et la description. Les mettre à jour si le titre ou la description changent ; ajouter la page dans `sitemap.xml` en cas de création.
-- Polices Google : **Fraunces** (titres) + **Hanken Grotesk** (texte).
-- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=4`.
+- Polices : **Georgia** (titres, charte de la clinique) + **Hanken Grotesk** (texte, Google Fonts).
+- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=5`.
 - Icônes : **SVG inline** (stroke 1.6–2), pas de bibliothèque d'icônes, pas d'emoji dans l'UI.
 - Structure sémantique : `section` + `div.wrap` + classes de layout ; `reveal` pour l'apparition au scroll.
 - Le HTML est volontairement compact (souvent sur une ligne). **Faire des éditions chirurgicales**, ne pas reformater un fichier entier.
@@ -108,14 +115,17 @@ Correspondance : fiches service + `services.html` → « Nos services » ; `equi
 
 - Fichier unique : `assets/style.css`. Pas de préprocesseur, pas de CSS modules.
 - Design tokens dans `:root` (ne pas coder les couleurs en dur) :
-  - couleurs : `--cream #F4F1EA`, `--cream-deep #E8EEF3`, `--forest #1E4F76`, `--forest-2 #245D8A`, `--sage #5E8FB0`, `--sage-soft #AEC8DB`,
-  - accent : `--acc #1F9E94`, `--acc-soft #5FC2B8`, `--acc-dark #178479`, `--acc-glow rgba(31,158,148,.55)`,
-  - texte : `--ink #1A2A36`, `--muted #566875` ; trait : `--line rgba(30,79,118,.15)`,
+  - couleurs : `--cream #F4F1EA`, `--cream-deep #E8EEF3`, `--forest #1f4e79` (bleu de la charte), `--forest-2 #245D8A`, `--sage #5E8FB0`, `--sage-soft #AEC8DB`,
+  - accent : `--acc #1a9a8a` (vert de la charte), `--acc-soft #5FC2B8`, `--acc-dark #157f72`, `--acc-glow rgba(26,154,138,.55)`,
+  - texte : `--ink #1A2A36`, `--muted #566875` ; trait : `--line rgba(31,78,121,.15)`,
+  - charte de la clinique : bleu `#1f4e79`, vert `#1a9a8a`, fond d'encadré `#eef8f6`, titres Georgia.
   - ombres : `--shadow`, `--shadow-soft`.
 - Nommage plat et court, proche du composant : `.hero`, `.svc-grid`, `.svc`, `.page-hero`, `.svc-article`, `.conseil-card`, `.asv-card`…
 - Points de rupture utilisés : **980 px** (nav mobile), 900 px, 880 px, 760 px, 620 px, 560 px, 520 px. Tester au moins 980 px et 560 px.
 - Ajouter les nouveaux styles dans la section logique existante (ne pas empiler un bloc en fin de fichier sans raison).
-- **Après modification de `style.css`, incrémenter le cache-buster `?v=4` dans les 20 pages** (nouvelle valeur commune, ex. `?v=5`).
+- **Après modification de `style.css`, incrémenter le cache-buster `?v=5` dans les 25 pages** (nouvelle valeur commune, ex. `?v=6`).
+- **Section « PAGES ISSUES DES MAQUETTES »** (fin de `style.css`) : le contenu des pages refondues est dans `<main class="mq pg-xxx">`, avec des classes préfixées `m-` (pour ne pas entrer en conflit avec les composants historiques). Les règles `.pg-xxx …` sont propres à une page, `:is(.pg-a,.pg-b) …` sont communes à plusieurs pages ; la sous-section « tablette et mobile » (900 px, 560 px) adapte ces pages. Pour une nouvelle page du même type, réutiliser les classes `m-` existantes et ajouter son `pg-xxx` aux sélecteurs `:is(…)` utiles. Beaucoup de styles sont aussi en attributs `style` inline (repris tels quels des maquettes).
+- Les anciennes classes (`.page-hero`, `.svc-article`…) restent utilisées par `mentions-legales.html` et `politique-de-confidentialite.html`.
 - `prefers-reduced-motion` : un bloc `@media(prefers-reduced-motion:reduce)` (après `.reveal.in`) neutralise `.reveal`, `.soft-reveal` et `.hero-anim` ; les carrousels ne défilent plus automatiquement. Toute nouvelle animation doit y être ajoutée.
 
 ## 8. Constantes à ne pas inventer
@@ -125,13 +135,14 @@ Correspondance : fiches service + `services.html` → « Nos services » ; `equi
 | Nom | Clinique Vétérinaire VetAnimalia — Évrecy |
 | Adresse | 1 Rue des Cerisiers, 14210 Évrecy |
 | Téléphone | `02 31 80 99 00` — `tel:0231809900` |
-| Horaires complets | Lun–Ven 8h–12h15 / 13h30–19h · Sam 8h–12h / 13h30–18h |
-| Réservation | `https://eudist.vetstoria.com/booking/5bf4348894b4a/eyJvX2JyX2lkIjoxOTV9/` |
+| Horaires complets | Lun–Ven 8h–12h15 / 13h30–19h · Sam 8h–12h / 13h30–18h (après-midi : urgences) · Dim. et fériés : urgences patients 8h–18h · nuit : Alvetys |
+| Réservation en ligne (**vaccins uniquement**) | `https://eudist.vetstoria.com/booking/5bf4348894b4a/eyJvX2JyX2lkIjoxOTV9/` |
+| E-mail de contact | `contactclient@vetanimalia.fr` (`administratif@vetanimalia.fr` = RGPD uniquement) |
 | Facebook | `https://www.facebook.com/profile.php?id=61566347399217` |
 | Instagram | `https://www.instagram.com/cliniqueveterinairevetanimalia/` |
 | Domaine | `vetanimalia.com` |
 
-Le lien VetStoria est répété dans le header, les CTA et le footer : utiliser **exactement** cette URL.
+Le lien VetStoria (libellé « Rendez-vous vaccin en ligne ») n'apparaît **que sur `contact.html` et `medecine.html`** (et dans le JSON-LD) : partout ailleurs, bouton « Appeler la clinique » (`tel:+33231809900`). Utiliser **exactement** cette URL.
 Ne pas ajouter de formulaire de contact : le site renvoie vers le téléphone et VetStoria.
 
 ## 9. Images et assets
@@ -153,11 +164,11 @@ Ne pas ajouter de formulaire de contact : le site renvoie vers le téléphone et
 
 À corriger en priorité si la tâche s'y prête (suivi détaillé dans `TODO.md`) :
 
-1. **Asset manquant** : `laboratoire.html` référence `./images/analyses.png`, absent du dossier.
-2. Images lourdes : `lucille-1.jpg` ≈ 5,7 Mo, `chat-echo.jpg` ≈ 800 Ko ; `assets/CGF-2026.pdf` ≈ 7,7 Mo.
-3. `alt` peu descriptifs : les 6 photos de `dentisterie.html` ont `alt="dentisterie"`.
+1. Images lourdes non utilisées dans `images/` (anciennes photos, dont `lucille-1.jpg` ≈ 5,7 Mo) : suppression à faire valider par la clinique ; `assets/CGF-2026.pdf` ≈ 7,7 Mo.
+2. Éléments à fournir par la clinique (photos manquantes, n° d'Ordre, accords MP Labo et confrères…) : voir `TODO.md`.
+3. CSS : section historique en partie inutilisée depuis la refonte (anciens composants de page d'accueil et fiches services).
 
-Corrigé (déc. 2026) : double attribut `class` sur `nav-active`, cartes Nutrition/Hospitalisation non cliquables, `<h1>` absent d'`equipe.html`, footer incohérent, script `.reveal` absent de `mentions-legales.html`, `missing.txt` obsolète (supprimé), `README.md` réécrit, SEO (`sitemap.xml`, `robots.txt`, canonical, Open Graph), `prefers-reduced-motion`.
+Corrigé (déc. 2026) : double attribut `class` sur `nav-active`, cartes non cliquables, `<h1>` d'`equipe.html`, footer incohérent, SEO, `prefers-reduced-motion`, image `analyses.png` manquante et `alt` de la page dentisterie (pages refaites).
 
 ## 12. Checklist avant de committer
 
@@ -171,6 +182,7 @@ Corrigé (déc. 2026) : double attribut `class` sur `nav-active`, cartes Nutriti
 - [ ] Le header, le footer et les scripts sont cohérents sur les pages touchées.
 - [ ] `nav-active` est correct.
 - [ ] `?v=` du CSS incrémenté si `style.css` a changé.
+- [ ] Vocabulaire : jamais « spécialiste / spécialisé(e) / spécialité » pour un vétérinaire ou un acte (sauf « auxiliaires spécialisées vétérinaires ») ; aucune marque ni dose de médicament.
 - [ ] Rendu vérifié en desktop et en mobile (≤ 980 px, ≤ 560 px).
 - [ ] Aucun accent cassé, encodage UTF-8 conservé.
 - [ ] `CNAME` intact.
@@ -211,7 +223,7 @@ Corrigé (déc. 2026) : double attribut `class` sur `nav-active`, cartes Nutriti
 2. **Lire d'abord** la page concernée et `assets/style.css` avant d'éditer ; s'aligner sur l'existant.
 3. **Ne pas introduire** de framework, de build, de dépendance npm ou de refonte non demandée.
 4. **Modifier le minimum de lignes** ; ne pas reformater le HTML compact.
-5. **Propager** toute modification du header/footer/menu aux 20 pages.
+5. **Propager** toute modification du header/footer/menu aux 25 pages.
 6. **Demander confirmation** avant toute suppression de page, de photo ou de contenu légal.
 7. Si une information métier manque (tarif, horaire, lien), **ne pas l'inventer** : le signaler.
 8. Après une modification visuelle, décrire brièvement ce qui a changé et sur quelles pages.

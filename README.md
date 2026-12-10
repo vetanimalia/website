@@ -5,14 +5,15 @@ Publié sur **https://vetanimalia.com** via GitHub Pages (branche `main`, fichie
 
 ## Contenu
 
-20 pages HTML statiques, en français :
+25 pages HTML statiques, en français :
 
-- Accueil, La clinique, L'équipe, Nos services, Conseils, Contact, Liens utiles ;
-- 11 fiches services : médecine, chirurgie, laboratoire, imagerie, nutrition, NAC,
-  pharmacie, hospitalisation, gériatrie, dentisterie, prise en charge de la douleur ;
-- Mentions légales et politique de confidentialité.
+- Accueil (diaporama), La clinique, L'équipe, Vétérinaires itinérants, Nos services, Contact ;
+- 10 fiches services : médecine, chirurgie, dentisterie, douleur/mobilité/animal âgé, nutrition,
+  imagerie, NAC, hospitalisation, laboratoire, médicaments/alimentation/soins ;
+- 3 pages ASV : coachings, ateliers, éducation et comportement ;
+- Conseils (2 articles), Liens utiles, mentions légales et politique de confidentialité.
 
-Prise de rendez-vous en ligne via VetStoria.
+Prise de rendez-vous : par téléphone ; en ligne via VetStoria pour les vaccins uniquement.
 
 ## Technique
 
