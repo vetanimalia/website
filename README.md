@@ -1,18 +1,32 @@
-SITE VETANIMALIA — MAQUETTE PROVISOIRE (work in progress)
-=========================================================
-PAGES (16) : Accueil, La clinique, L'équipe, Nos services,
-Contact, + 11 fiches services (médecine, chirurgie, laboratoire,
-imagerie, nutrition, NAC, pharmacie, hospitalisation, gériatrie,
-dentisterie, prise en charge de la douleur).
-Menus déroulants + menu mobile. assets/ = style.css + logos.
+# Site VetAnimalia
 
-MISE EN LIGNE PROVISOIRE (gratuit, ~1 min)
-  Option A — Netlify Drop : https://app.netlify.com/drop
-    -> glisser-déposer le DOSSIER (celui qui contient index.html)
-    -> un lien public est généré, à partager au collègue.
-  Option B — Tiiny.host : compresser en .zip, déposer sur https://tiiny.host
+Site vitrine de la Clinique Vétérinaire VetAnimalia — 1 Rue des Cerisiers, 14210 Évrecy.
+Publié sur **https://vetanimalia.com** via GitHub Pages (branche `main`, fichier `CNAME`).
 
-NOTES
-  - Pages Conseils + mentions légales : prochaine étape.
-  - Photos : encore celles de l'ancien site (à remplacer par du HD).
-  - RDV -> VetStoria (lien officiel de la clinique).
+## Contenu
+
+20 pages HTML statiques, en français :
+
+- Accueil, La clinique, L'équipe, Nos services, Conseils, Contact, Liens utiles ;
+- 11 fiches services : médecine, chirurgie, laboratoire, imagerie, nutrition, NAC,
+  pharmacie, hospitalisation, gériatrie, dentisterie, prise en charge de la douleur ;
+- Mentions légales et politique de confidentialité.
+
+Prise de rendez-vous en ligne via VetStoria.
+
+## Technique
+
+HTML/CSS/JS natifs : aucun framework, aucune dépendance, aucune étape de build.
+Tout le style est dans `assets/style.css`, les photos dans `images/`.
+
+## Prévisualiser en local
+
+```bash
+python3 -m http.server 8000
+# puis ouvrir http://localhost:8000/
+```
+
+## Contribuer
+
+Conventions, constantes (adresse, horaires, liens) et checklist avant publication :
+voir [`AGENTS.md`](AGENTS.md). Travaux en cours : [`TODO.md`](TODO.md).

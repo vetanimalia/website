@@ -45,8 +45,12 @@ Il n'y a **ni tests, ni lint, ni build**. La vérification est manuelle (voir §
 │   └── CGF-2026.pdf               # Conditions générales (7,7 Mo)
 ├── images/                        # Toutes les photos, à plat, noms kebab-case
 ├── CNAME                          # vetanimalia.com — NE PAS SUPPRIMER
-├── README.md                      # Notes historiques (partiellement obsolète)
-└── missing.txt                    # Liste d'assets manquants (voir § 11)
+├── robots.txt                     # Autorise tout + lien vers le sitemap
+├── sitemap.xml                    # Les 20 pages (à tenir à jour si ajout/suppression de page)
+├── _config.yml                    # GitHub Pages : exclut les fichiers internes de la publication
+├── TODO.md                        # Liste de travail interne (non publiée)
+├── AGENTS.md                      # Ce guide (non publié)
+└── README.md                      # Présentation courte du dépôt (non publié)
 ```
 
 ## 4. Pages service (11)
@@ -82,17 +86,18 @@ Il n'y a pas d'inclusion serveur. Toute modification structurelle doit donc êtr
 - **Footer** : navigation, informations légales, coordonnées, horaires, réseaux sociaux.
 - **Scripts de fin de page** : IntersectionObserver pour `.reveal` / `.soft-reveal` ; carrousel `[data-carousel]` uniquement sur `index.html` et `imagerie.html`.
 
-Le footer est identique sur 18 pages ; `index.html` et `mentions-legales.html` ont des variantes (voir § 11).
+Le footer est identique sur les 20 pages (lien relatif `mentions-legales.html`, année en dur). Seule différence : `mentions-legales.html` est indenté sur plusieurs lignes et son lien porte `aria-current="page"`.
 
-Classe d'état du menu : ajouter `class="nav-active"` sur le lien de la page courante.
-`index.html` n'en a pas (logo = accueil).
+Classe d'état du menu : ajouter `nav-active` sur le lien de la page courante. Sur un déclencheur de dropdown, **fusionner** dans l'attribut existant (`<a class="ddtrig nav-active" …>`), jamais un second attribut `class` (ignoré par le navigateur).
+Correspondance : fiches service + `services.html` → « Nos services » ; `equipe.html` → « L'équipe » ; `conseils.html` → « Conseils » ; `la-clinique.html`, `contact.html` → leur lien. `index.html`, `liens-utiles.html`, `mentions-legales.html` et `politique-de-confidentialite.html` n'en ont pas.
 
 ## 6. Conventions HTML
 
 - Toujours `<!DOCTYPE html>`, `<html lang="fr">`, `<meta charset="UTF-8">`, viewport.
 - `<head>` : `<title>` unique et descriptif + `<meta name="description">` (les deux existent déjà partout).
+- SEO : chaque page a un `<link rel="canonical">` (URL absolue `https://vetanimalia.com/<page>.html`, `/` pour l'accueil) et des balises Open Graph / Twitter reprenant le `<title>` et la description. Les mettre à jour si le titre ou la description changent ; ajouter la page dans `sitemap.xml` en cas de création.
 - Polices Google : **Fraunces** (titres) + **Hanken Grotesk** (texte).
-- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=3`.
+- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=4`.
 - Icônes : **SVG inline** (stroke 1.6–2), pas de bibliothèque d'icônes, pas d'emoji dans l'UI.
 - Structure sémantique : `section` + `div.wrap` + classes de layout ; `reveal` pour l'apparition au scroll.
 - Le HTML est volontairement compact (souvent sur une ligne). **Faire des éditions chirurgicales**, ne pas reformater un fichier entier.
@@ -103,13 +108,15 @@ Classe d'état du menu : ajouter `class="nav-active"` sur le lien de la page cou
 
 - Fichier unique : `assets/style.css`. Pas de préprocesseur, pas de CSS modules.
 - Design tokens dans `:root` (ne pas coder les couleurs en dur) :
-  - `--cream #F4F1EA`, `--forest #1E4F76`, `--forest-2 #245D8A`, `--sage #5E8FB0`,
-  - `--acc #1F9E94`, `--acc-dark #178479`, `--ink #1A2A36`, `--muted #566875`.
+  - couleurs : `--cream #F4F1EA`, `--cream-deep #E8EEF3`, `--forest #1E4F76`, `--forest-2 #245D8A`, `--sage #5E8FB0`, `--sage-soft #AEC8DB`,
+  - accent : `--acc #1F9E94`, `--acc-soft #5FC2B8`, `--acc-dark #178479`, `--acc-glow rgba(31,158,148,.55)`,
+  - texte : `--ink #1A2A36`, `--muted #566875` ; trait : `--line rgba(30,79,118,.15)`,
+  - ombres : `--shadow`, `--shadow-soft`.
 - Nommage plat et court, proche du composant : `.hero`, `.svc-grid`, `.svc`, `.page-hero`, `.svc-article`, `.conseil-card`, `.asv-card`…
-- Points de rupture utilisés : **980 px** (nav mobile), 880 px, 760 px, 560 px. Tester au moins 980 px et 560 px.
+- Points de rupture utilisés : **980 px** (nav mobile), 900 px, 880 px, 760 px, 620 px, 560 px, 520 px. Tester au moins 980 px et 560 px.
 - Ajouter les nouveaux styles dans la section logique existante (ne pas empiler un bloc en fin de fichier sans raison).
-- **Après modification de `style.css`, incrémenter le cache-buster `?v=3` dans les 20 pages** (nouvelle valeur commune, ex. `?v=4`).
-- Respecter `prefers-reduced-motion` si vous ajoutez de nouvelles animations (non géré aujourd'hui).
+- **Après modification de `style.css`, incrémenter le cache-buster `?v=4` dans les 20 pages** (nouvelle valeur commune, ex. `?v=5`).
+- `prefers-reduced-motion` : un bloc `@media(prefers-reduced-motion:reduce)` (après `.reveal.in`) neutralise `.reveal`, `.soft-reveal` et `.hero-anim` ; les carrousels ne défilent plus automatiquement. Toute nouvelle animation doit y être ajoutée.
 
 ## 8. Constantes à ne pas inventer
 
@@ -144,17 +151,13 @@ Ne pas ajouter de formulaire de contact : le site renvoie vers le téléphone et
 
 ## 11. Problèmes connus / dette technique
 
-À corriger en priorité si la tâche s'y prête :
+À corriger en priorité si la tâche s'y prête (suivi détaillé dans `TODO.md`) :
 
 1. **Asset manquant** : `laboratoire.html` référence `./images/analyses.png`, absent du dossier.
-2. `missing.txt` liste `./images/service-dentisterie-accueil.jpg`, lui aussi absent ; le fichier semble obsolète (les photos `dentisterie-1…6` existent).
-3. `services.html` : les cartes **Nutrition** et **Hospitalisation** ne sont pas cliquables (titre sans `<a>`, `<span class="more">`), contrairement aux autres.
-4. `nav-active` erroné : `conseils.html`, `liens-utiles.html` et `politique-de-confidentialite.html` surlignent « Nos services ».
-5. `equipe.html` n'a **aucun `<h1>`** (la page commence par un `<h2>`).
-6. Footer incohérent : `index.html` pointe vers `mentions-legales.html`, les autres pages vers `https://vetanimalia.com/mentions-legales/` ; `mentions-legales.html` utilise une variante avec `id="year"`.
-7. `README.md` est obsolète (annonce 16 pages et un work-in-progress ; le site en compte 20).
-8. Absence de `sitemap.xml`, `robots.txt`, `rel="canonical"` et balises Open Graph / Twitter.
-9. Aucune gestion de `prefers-reduced-motion` pour les animations `.reveal` / carrousels.
+2. Images lourdes : `lucille-1.jpg` ≈ 5,7 Mo, `chat-echo.jpg` ≈ 800 Ko ; `assets/CGF-2026.pdf` ≈ 7,7 Mo.
+3. `alt` peu descriptifs : les 6 photos de `dentisterie.html` ont `alt="dentisterie"`.
+
+Corrigé (déc. 2026) : double attribut `class` sur `nav-active`, cartes Nutrition/Hospitalisation non cliquables, `<h1>` absent d'`equipe.html`, footer incohérent, script `.reveal` absent de `mentions-legales.html`, `missing.txt` obsolète (supprimé), `README.md` réécrit, SEO (`sitemap.xml`, `robots.txt`, canonical, Open Graph), `prefers-reduced-motion`.
 
 ## 12. Checklist avant de committer
 

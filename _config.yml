@@ -4,5 +4,4 @@
 exclude:
   - AGENTS.md
   - README.md
-  - missing.txt
   - TODO.md

@@ -132,7 +132,7 @@
   section{position:relative}
   .pad{padding:96px 0}
   .head-block{max-width:42rem}
-  .head-block h2{font-size:clamp(2rem,3.6vw,2.9rem);color:var(--forest);margin:16px 0}
+  .head-block h1,.head-block h2{font-size:clamp(2rem,3.6vw,2.9rem);color:var(--forest);margin:16px 0}
   .head-block p{color:var(--muted);font-size:1.08rem}
 
   /* ---------- INTRO ---------- */
@@ -299,6 +299,11 @@
   .cdots i.on{background:#fff;width:20px;border-radius:4px}
   .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
   .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal,.soft-reveal,.soft-reveal .ib-cap,.hero-anim>*{opacity:1;transform:none;filter:none;transition:none;animation:none}
+    .cslide{transition:opacity .3s ease;filter:none;transform:none}
+    html{scroll-behavior:auto}
+  }
 
   /* --- inner pages --- */
   .nav-active{color:var(--forest)!important}
