@@ -21,7 +21,9 @@ python3 -m http.server 8000
 # puis ouvrir http://localhost:8000/
 ```
 
-Ne pas ouvrir les fichiers en `file://` : les chemins relatifs et l'iframe Google Maps doivent passer par un serveur.
+Ne pas ouvrir les fichiers en `file://` : les chemins relatifs et le plan Google Maps doivent passer par un serveur.
+
+Plan Google Maps (`index.html`, `contact.html`) : bloc `[data-map-src]` + bouton « Afficher le plan » ; l'iframe n'est créée qu'au clic (script en fin de page), pour ne pas déposer de cookies Google sans consentement (décision du 13/12/2026). Ne pas remettre d'iframe chargée d'office.
 
 Il n'y a **ni tests, ni lint, ni build**. La vérification est manuelle (voir § 12).
 
@@ -62,7 +64,7 @@ Il n'y a **ni tests, ni lint, ni build**. La vérification est manuelle (voir §
 
 Ordre partout (menu, accueil, page Services) : Médecine, Chirurgie, Dentisterie, Douleur/mobilité, Nutrition, Imagerie, NAC, Hospitalisation, Laboratoire, Médicaments, Ateliers & coachings, Vétérinaires itinérants.
 
-- Fiches vétérinaires/services (versions « allégées » des maquettes) : `medecine.html`, `chirurgie.html`, `dentisterie.html` (Dr Lemoine), `douleur.html` (Drs Marette et Lalande ; `geriatrie.html` y redirige), `nutrition.html` (Dr Bastin), `imagerie.html`, `nac.html` (Dr Leguay), `hospitalisation.html`, `laboratoire.html`, `pharmacie.html` (« Médicaments, alimentation & soins » : URL conservée).
+- Fiches vétérinaires/services (versions « complètes » des maquettes, toutes les cartes ouvertes dans l'ordre de la maquette, avec le bandeau bleu « L'essentiel » des versions allégées sous le hero (seulement sur Chirurgie, Dentisterie, Douleur, Nutrition, Imagerie et NAC ; retiré de Médecine, Laboratoire, Hospitalisation et Médicaments, où il faisait doublon), puis le bloc repliable « Bon à savoir » ; décision du 11/12/2026) : `medecine.html`, `chirurgie.html`, `dentisterie.html` (Dr Lemoine), `douleur.html` (Drs Marette et Lalande ; `geriatrie.html` y redirige), `nutrition.html` (Dr Bastin), `imagerie.html`, `nac.html` (Dr Leguay), `hospitalisation.html`, `laboratoire.html`, `pharmacie.html` (« Médicaments, alimentation & soins » : URL conservée).
 - Pages ASV : `coachings.html`, `ateliers.html`, `education-comportement-chien.html`.
 
 Structure type d'une fiche (contenu dans `<main class="mq pg-xxx">`, voir § 7) :
@@ -71,8 +73,8 @@ Structure type d'une fiche (contenu dans `<main class="mq pg-xxx">`, voir § 7) 
 <nav class="m-crumb">Accueil › Services › …</nav>
 <div class="m-hero">…h1, texte, vétérinaire référente, photo…</div>
 <div class="m-ess">L'essentiel : Pour qui ? … Avec qui ? + bouton Appeler</div>
-<div class="m-grid">…cartes ouvertes…</div>
-<div class="m-plus">En savoir plus : <details class="m-acc">…</details></div>
+<div class="m-grid">…toutes les cartes de la version complète, ouvertes…</div>
+<div class="m-plus">Bon à savoir : <details class="m-acc">…</details></div>
 <div class="m-links">Voir aussi…</div>
 <div class="m-photos">galerie</div>
 <div class="m-cta">Prendre rendez-vous</div>
@@ -89,7 +91,7 @@ Il n'y a pas d'inclusion serveur. Toute modification structurelle doit donc êtr
 
 - **Menu principal** : La clinique · L'équipe (dropdown : vétérinaires, auxiliaires, itinérants) · Nos services (dropdown : 10 fiches + coachings, ateliers, éducation, itinérants) · Conseils (dropdown : articles publiés, liens utiles) · Contact.
 - **Bouton d'en-tête** : le numéro de téléphone (`tel:+33231809900`), pas de lien VetStoria (voir § 8).
-- **Topbar** : adresse + horaires courts (« Lun–Ven 8h–12h15 / 13h30–19h · Sam 8h–12h (après-midi : urgences) · Dim. et fériés : urgences patients 8h–18h ») + téléphone.
+- **Topbar** : adresse + horaires courts (« Lun–Ven 8h–12h15 / 13h30–19h · Sam 8h–12h (après-midi : consultations urgentes uniquement) · Dim. et fériés : urgences patients 8h–18h ») + téléphone.
 - **Footer** : navigation, informations légales, coordonnées, horaires, réseaux sociaux.
 - **Scripts de fin de page** : IntersectionObserver pour `.reveal` / `.soft-reveal` ; carrousel `[data-carousel]` (diaporama) uniquement sur `index.html`.
 
@@ -103,8 +105,8 @@ Correspondance : fiches service, pages ASV + `services.html` → « Nos services
 - Toujours `<!DOCTYPE html>`, `<html lang="fr">`, `<meta charset="UTF-8">`, viewport.
 - `<head>` : `<title>` unique et descriptif + `<meta name="description">` (les deux existent déjà partout).
 - SEO : chaque page a un `<link rel="canonical">` (URL absolue `https://vetanimalia.com/<page>.html`, `/` pour l'accueil) et des balises Open Graph / Twitter reprenant le `<title>` et la description. Les mettre à jour si le titre ou la description changent ; ajouter la page dans `sitemap.xml` en cas de création.
-- Polices : **Fraunces** (titres) + **Hanken Grotesk** (texte), toutes deux via Google Fonts (lien identique sur les 25 pages). Décision du 10/12/2026 : retour à la police et aux tailles de l'ancien site ; Georgia ne reste que pour les documents imprimés et en police de secours.
-- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=6`.
+- Polices : **polices système uniquement**, aucun appel à Google Fonts (décision du 13/12/2026, pour ne pas transmettre l'adresse IP des visiteurs à Google). Titres : `Georgia,'Iowan Old Style','Palatino Linotype',serif` (Georgia = police des documents imprimés) ; texte : `system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif`. Remplace Fraunces et Hanken Grotesk (décision du 10/12/2026).
+- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=17`.
 - Icônes : **SVG inline** (stroke 1.6–2), pas de bibliothèque d'icônes, pas d'emoji dans l'UI.
 - Structure sémantique : `section` + `div.wrap` + classes de layout ; `reveal` pour l'apparition au scroll.
 - Le HTML est volontairement compact (souvent sur une ligne). **Faire des éditions chirurgicales**, ne pas reformater un fichier entier.
@@ -118,7 +120,7 @@ Correspondance : fiches service, pages ASV + `services.html` → « Nos services
   - couleurs : `--cream #F4F1EA`, `--cream-deep #E8EEF3`, `--forest #1f4e79` (bleu de la charte), `--forest-2 #245D8A`, `--sage #5E8FB0`, `--sage-soft #AEC8DB`,
   - accent : `--acc #1a9a8a` (vert de la charte), `--acc-soft #5FC2B8`, `--acc-dark #157f72`, `--acc-glow rgba(26,154,138,.55)`,
   - texte : `--ink #1A2A36`, `--muted #566875` ; trait : `--line rgba(31,78,121,.15)`,
-  - charte de la clinique : bleu `#1f4e79`, vert `#1a9a8a`, fond d'encadré `#eef8f6`, titres Fraunces sur le site (Georgia sur les documents imprimés).
+  - charte de la clinique : bleu `#1f4e79`, vert `#1a9a8a`, fond d'encadré `#eef8f6`, titres Georgia sur le site comme sur les documents imprimés.
   - ombres : `--shadow`, `--shadow-soft`.
 - Nommage plat et court, proche du composant : `.hero`, `.svc-grid`, `.svc`, `.page-hero`, `.svc-article`, `.conseil-card`, `.asv-card`…
 - Points de rupture utilisés : **980 px** (nav mobile), 900 px, 880 px, 760 px, 620 px, 560 px, 520 px. Tester au moins 980 px et 560 px.
@@ -135,7 +137,7 @@ Correspondance : fiches service, pages ASV + `services.html` → « Nos services
 | Nom | Clinique Vétérinaire VetAnimalia — Évrecy |
 | Adresse | 1 Rue des Cerisiers, 14210 Évrecy |
 | Téléphone | `02 31 80 99 00` — `tel:0231809900` |
-| Horaires complets | Lun–Ven 8h–12h15 / 13h30–19h · Sam 8h–12h / 13h30–18h (après-midi : urgences) · Dim. et fériés : urgences patients 8h–18h · nuit : Alvetys |
+| Horaires complets | Lun–Ven 8h–12h15 / 13h30–19h · Sam 8h–12h / 13h30–18h (après-midi : consultations urgentes uniquement) · Dim. et fériés : urgences patients 8h–18h · nuit : Alvetys |
 | Réservation en ligne (**vaccins uniquement**) | `https://eudist.vetstoria.com/booking/5bf4348894b4a/eyJvX2JyX2lkIjoxOTV9/` |
 | E-mail de contact | `contactclient@vetanimalia.fr` (`administratif@vetanimalia.fr` = RGPD uniquement) |
 | Facebook | `https://www.facebook.com/profile.php?id=61566347399217` |
