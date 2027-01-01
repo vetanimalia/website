@@ -706,8 +706,8 @@
 :is(.pg-chirurgie,.pg-dentisterie,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) .m-plus p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 :is(.pg-chirurgie,.pg-dentisterie,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) .m-plus li{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 :is(.pg-chirurgie,.pg-dentisterie,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) .m-plus .m-acc p{font-size:16.5px;line-height:1.55;color:#444;margin:8px 0 0}
-:is(.pg-chirurgie,.pg-dentisterie,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) .m-photos{margin:20px 60px 0;background:#fff;border-radius:18px;padding:16px 36px}
-:is(.pg-chirurgie,.pg-dentisterie,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) .m-photos .m-gal{margin:12px 0 4px}
+:is(.pg-chirurgie,.pg-dentisterie,.pg-education,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) .m-photos{margin:20px 60px 0;background:#fff;border-radius:18px;padding:16px 36px}
+:is(.pg-chirurgie,.pg-dentisterie,.pg-education,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) .m-photos .m-gal{margin:12px 0 4px}
 :is(.pg-chirurgie,.pg-dentisterie,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) :where(p,li){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 :is(.pg-chirurgie,.pg-dentisterie,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) .m-svc p{text-align:left!important;hyphens:manual!important}
 :is(.pg-chirurgie,.pg-dentisterie,.pg-hospitalisation,.pg-laboratoire,.pg-medecine,.pg-medicaments,.pg-nutrition) p.m-sub{text-align:left!important;hyphens:manual!important}

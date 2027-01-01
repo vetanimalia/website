@@ -108,7 +108,7 @@ Correspondance : fiches service, pages ASV + `services.html` → « Nos services
 - `index.html` contient la balise `google-site-verification` (Google Search Console) : ne pas la supprimer.
 - Données structurées JSON-LD dans le `<head>` : `VeterinaryCare` (accueil, contact), `BreadcrumbList` (pages avec fil d'Ariane, à garder identique au fil visible), `Article` (pages `conseil-*.html` : mettre à jour `dateModified` quand le texte de l'article change).
 - Polices : **polices système uniquement**, aucun appel à Google Fonts (décision du 13/12/2026, pour ne pas transmettre l'adresse IP des visiteurs à Google). Titres : `Georgia,'Iowan Old Style','Palatino Linotype',serif` (Georgia = police des documents imprimés) ; texte : `system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif`. Remplace Fraunces et Hanken Grotesk (décision du 10/12/2026).
-- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=22`.
+- Favicon et CSS : `assets/logo.png`, `assets/style.css?v=23`.
 - Icônes : **SVG inline** (stroke 1.6–2), pas de bibliothèque d'icônes, pas d'emoji dans l'UI.
 - Structure sémantique : `section` + `div.wrap` + classes de layout ; `reveal` pour l'apparition au scroll.
 - Le HTML est volontairement compact (souvent sur une ligne). **Faire des éditions chirurgicales**, ne pas reformater un fichier entier.
