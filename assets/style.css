@@ -755,8 +755,11 @@
 :is(.pg-douleur,.pg-art-laser) .m-chips2 span{background:#fff;border-radius:20px;padding:5px 13px;font-size:16px;color:#3d4756;border:1px solid #e2d9c8}
 :is(.pg-douleur,.pg-art-laser) .m-nat{border-left:4px solid #1a9a8a;background:#eef8f6;border-radius:0 12px 12px 0;padding:12px 18px;font-size:16.5px;line-height:1.55;margin:0 0 12px}
 :is(.pg-douleur,.pg-art-laser) .m-nat b{color:#1f4e79}
-.pg-douleur .m-hero .m-ph.m-ph-dog{width:40%!important;flex:none;align-self:center;background:none;padding:0 0 0 0}
-.pg-douleur .m-ph-dog img{width:100%;height:auto;display:block;border-radius:0 18px 18px 0}
+.pg-douleur .m-ph-dog img{width:100%;height:auto;display:block}
+@media(min-width:901px){
+  .pg-douleur .m-hero .m-ph.m-ph-dog{width:40%;flex:none;position:relative}
+  .pg-douleur .m-ph-dog img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:10% 50%}
+}
 :is(.pg-douleur,.pg-art-laser) .m-who b{white-space:nowrap}
 .pg-douleur .m-ess{margin:20px 60px 0;background:#1f4e79;border-radius:18px;padding:22px 34px;display:flex;align-items:flex-start;gap:26px;color:#fff}
 .pg-douleur .m-ess .m-it{flex:1}
@@ -956,7 +959,7 @@
     .mq{padding-bottom:24px}
     .mq>*{margin-left:14px!important;margin-right:14px!important}
     .mq .m-crumb{padding-left:0!important;padding-right:0!important}
-    .mq .m-ph-dog{min-height:0!important;width:auto!important}.mq .m-ph-dog img{border-radius:18px 18px 0 0!important}
+    .mq .m-hero .m-ph.m-ph-dog{min-height:0}
     .mq .m-hero,.mq .m-hhero{flex-direction:column;min-height:0!important}
     .mq .m-hero .m-t,.mq .m-hhero .m-t{padding:26px 22px}
     .mq .m-hero .m-ph,.mq .m-hhero .m-ph{width:auto!important;min-height:240px;flex:none!important;order:-1}
@@ -964,6 +967,7 @@
     .mq .m-hero>div[style*="width:560px"] .m-ph{flex:1 1 auto!important;min-height:0;order:0}
     .mq .m-grid,.mq .m-two,.mq .m-cg,.mq .m-lu,.mq .m-sg2,.mq .m-duo{grid-template-columns:1fr!important}
     .mq .m-full{grid-column:auto!important}
+    .mq .m-home .m-two{margin-left:0!important;margin-right:0!important}
     .mq .m-gal{grid-template-columns:repeat(2,1fr)!important}
     .mq .m-ess{flex-direction:column;gap:12px;padding:20px 22px}
     .mq .m-cta{flex-direction:column;align-items:flex-start;gap:16px;padding:24px 22px}
@@ -986,6 +990,7 @@
     .mq h1{font-size:29.5px!important}
     .mq [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
     .mq .m-who b{white-space:normal!important}
+    .mq .m-hero .m-ph[style*="contain"]{aspect-ratio:622/884;min-height:0}
     .mq .m-gal{grid-template-columns:1fr!important}
     .mq .m-svc .m-g,.pg-services .m-g{grid-template-columns:1fr!important}
     .mq .m-kpis{grid-template-columns:1fr}
