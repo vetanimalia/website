@@ -6,16 +6,6 @@ Liste de travail issue de la relecture d'`AGENTS.md`. Fichier interne, exclu de 
 
 Voici les quelques modifications à apporter au site :
 
-4. Alignement des textes : sur la version mobile, certains textes sont décalés vers la droite au lieu d'être alignés à gauche. Pouvez-vous vérifier toutes les pages et réaligner les textes à gauche ?
-
-5. Encadré « Téléphoner à la clinique » (sur toutes les pages) :
-- Le bloc bleu n'est pas très esthétique. Serait-il possible de lui donner un style plus soigné ?
-- L'adresse est coupée sur deux lignes. Ce serait mieux de la mettre sur une seule ligne.
-
-6. Page Hospitalisation :
-- Sur la photo des 3 chats hospitalisés dans la chatterie, on ne voit pas bien les chats, car l'image est trop zoomée. Pouvez-vous la dézoomer pour qu'on voie les 3 chats en entier ?
-- La photo des 2 chats avec leurs cachettes n'est pas la bonne version. Il faut mettre celle que nous avions retravaillée, sans les gamelles ni les pompes à perfusion. Si vous ne l'avez plus, pouvez-vous retoucher la photo actuelle pour retirer les 2 gamelles et les pompes à perfusion ?
-- Texte : pouvez-vous retirer la mention « et reste sur place si besoin » ?
 
 7. Page Alimentation, médicaments et soins : la photo de la griffe ne correspond pas vraiment au thème de cette page. Pouvez-vous vérifier si elle est déjà utilisée ailleurs sur le site ? Si oui, il faudrait la retirer de cette page. Sinon, il faudrait la déplacer vers une page plus adaptée.
 
